@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Conventional Comments (GitHub) - by Pullpo",
+  "name": "Conventional Comments",
   "version": "0.2.5",
   "description": "Helps format code review comments on GitHub using the Conventional Comments standard.",
   "action": {
@@ -15,7 +15,6 @@
     "storage"
   ],
   "host_permissions": [
-    "https://api.pullpo.io/*",
     "*://github.com/*",
     "*://gitlab.com/*"
   ],

@@ -11,15 +11,6 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     case "OPEN_POPUP":
       handleOpenPopup(request).then(sendResponse);
       return true;
-    case "GET_GITHUB_ORG_ID":
-      handleGetGithubOrgId(request).then(sendResponse);
-      return true;
-    case "GET_PR_SLACK_STATUS":
-      handleGetPrSlackStatus(request).then(sendResponse);
-      return true;
-    case "GET_SLACK_REDIRECT_URL":
-      handleGetSlackRedirectUrl(request).then(sendResponse);
-      return true;
     default:
       sendResponse({ error: "Unrecognized message" });
       return true;
@@ -44,51 +35,4 @@ async function handleOpenPopup(request) {
       }
     });
   });
-}
-
-async function handleGetGithubOrgId(request) {
-  const apiUrl = `https://api.github.com/orgs/${request.slug}`;
-
-  try {
-    const data = await fetch(apiUrl).then((response) => response.json());
-    if (data.id) {
-      return { id: data.id };
-    } else {
-      return { error: "Organization not found or API error" };
-    }
-  } catch (error) {
-    return { error: error.message };
-  }
-}
-
-async function handleGetPrSlackStatus(request) {
-  const apiUrl =
-    "https://api.pullpo.io/ext/conventional-comments/slack-status" +
-    `?domain=${request.domain}` +
-    `&organization=${request.organization}` +
-    `&repository=${request.repository}` +
-    `&number=${request.number}` +
-    `&requester_id=${request.requester_id}`;
-
-  try {
-    const data = await fetch(apiUrl).then((response) => response.json());
-    return { status: data.status, key: data.key };
-  } catch (error) {
-    return { error: error.message };
-  }
-}
-
-async function handleGetSlackRedirectUrl(request) {
-  const apiUrl =
-    "https://api.pullpo.io/ext/conventional-comments/slack-redirect" +
-    `?key=${request.key}` +
-    `&thread_id=${request.thread_id}` +
-    `&requester_id=${request.requester_id}`;
-
-  try {
-    const data = await fetch(apiUrl).then((response) => response.json());
-    return { redirect_url: data.redirect_url };
-  } catch (error) {
-    return { error: error.message };
-  }
 }

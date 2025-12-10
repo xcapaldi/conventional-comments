@@ -1,16 +1,16 @@
-# Conventional Comments - by Pullpo
+# Conventional Comments
 
 <p align="center">
   <img src="icons/icon128.png" alt="Conventional Comments Logo" width="128" height="128">
 </p>
 
-> A browser extension that enhances code reviews by implementing the Conventional Comments standard directly in GitHub and GitLab interfaces.
+> A browser extension that enhances code reviews by implementing the [Conventional Comments](https://conventionalcomments.org/) standard directly in GitHub and GitLab interfaces.
 
 <p align="center">
   <img src="media/demo.gif" alt="Conventional Comments Demo">
 </p>
 
-## 🎯 The Problem
+## The Problem
 
 Code reviews are crucial for maintaining code quality, but they often suffer from:
 - Ambiguous or unclear feedback
@@ -18,19 +18,18 @@ Code reviews are crucial for maintaining code quality, but they often suffer fro
 - Difficulty in parsing and tracking different types of feedback
 - Inconsistent commenting styles across team members
 
-## 💡 The Solution
+## The Solution
 
-*Conventional Comments - by Pullpo* brings the power of [Conventional Comments](https://conventionalcomments.org/) directly into your GitHub and GitLab workflow. It adds a sleek, intuitive toolbar to every comment box, making it easy to:
+This extension brings the power of [Conventional Comments](https://conventionalcomments.org/) directly into your GitHub and GitLab workflow. It adds a sleek, intuitive toolbar to every comment box, making it easy to:
 
 - Add standardized labels to your comments (praise, suggestion, issue, etc.)
 - Include decorators for additional context (non-blocking, blocking, if-minor)
 - Maintain consistent formatting across all review comments
-- Toggle between plain text and badge-style formatting
 
-## ✨ Features
+## Features
 
-- 🎨 **Intuitive Toolbar**: Seamlessly integrated into GitHub and GitLab interfaces
-- 🏷️ **Standard Labels**: 
+- **Intuitive Toolbar**: Seamlessly integrated into GitHub and GitLab interfaces
+- **Standard Labels** (per [conventionalcomments.org](https://conventionalcomments.org/)):
   - `praise`: Highlight something positive
   - `nitpick`: Minor, non-blocking issues
   - `suggestion`: Suggest specific improvements
@@ -38,28 +37,26 @@ Code reviews are crucial for maintaining code quality, but they often suffer fro
   - `question`: Ask for clarification
   - `thought`: Share a reflection or idea
   - `chore`: Request minor, non-code tasks
-- 🎯 **Decorations**:
+- **Decorations**:
   - `(non-blocking)`: Optional changes
   - `(blocking)`: Must be addressed
   - `(if-minor)`: Address if the effort is small
-- 🔄 **Toggle Functionality**: Easily remove labels or decorations
-- 🎨 **Badge Style Option**: Switch between text and visual badge formats
-- 🧩 **Slack Threads**: Integrated with Pullpo's PR-Channels add-on for direct Slack thread links
-- 🌓 **Dark Mode Support**: Seamlessly works with both GitHub and GitLab themes
+- **Toggle Functionality**: Easily remove labels or decorations
+- **Dark Mode Support**: Seamlessly works with both GitHub and GitLab themes
 
-## 📥 Installation
+## Installation
 
 ### Chrome
-1. Visit the [Chrome Web Store](https://chromewebstore.google.com/detail/gelgbjildgbbfgfgpibgcnolcipinmlp?utm_source=github_readme)
+1. Visit the Chrome Web Store (link coming soon)
 2. Click "Add to Chrome"
 3. The extension will automatically activate on GitHub.com and GitLab.com
 
 ### Firefox
-1. Visit the [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/conventional-comments-pullpo/)
+1. Visit Firefox Add-ons (link coming soon)
 2. Click "Add to Firefox"
 3. The extension will automatically activate on GitHub.com and GitLab.com
 
-## 🚀 Usage
+## Usage
 
 1. Navigate to any pull request or merge request on GitHub or GitLab
 2. Click on the comment box
@@ -69,7 +66,7 @@ Code reviews are crucial for maintaining code quality, but they often suffer fro
    - Write your comment
 4. Your comment will be automatically formatted according to the Conventional Comments standard
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request. For major changes, please open an issue first to discuss what you would like to change.
 
@@ -79,14 +76,14 @@ Contributions are welcome! Please feel free to submit a Pull Request. For major 
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 🛠️ Building from Source
+## Building from Source
 
 The extension can be built for both Chrome and Firefox using our build system:
 
 1. Clone the repository and install dependencies:
    ```bash
-   git clone https://github.com/pullpo/conventional-comments-helper.git
-   cd conventional-comments-helper
+   git clone <your-repo-url>
+   cd conventional-comments
    npm install
    ```
 
@@ -104,18 +101,18 @@ The extension can be built for both Chrome and Firefox using our build system:
      npm run build
      ```
 
-      > [!NOTE]
-      > Append ` -- prod` to a build command to generate a minified bundle.
+   > **Note:** Append ` -- prod` to a build command to generate a minified bundle.
 
 3. Load the extension:
    - Chrome: Load the `build/chrome` directory as an unpacked extension
    - Firefox: Load the `build/firefox` directory as a temporary add-on
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Inspired by [conventionalcomments.org](https://conventionalcomments.org/)
+- Originally forked from [pullpo-io/conventional-comments](https://github.com/pullpo-io/conventional-comments)
 - Built with love for the open source community
