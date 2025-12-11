@@ -24,43 +24,41 @@
     </div>
 
     <div class="setting-group">
-      <h2>Slack Integration</h2>
+      <h2>Allowed Repositories</h2>
       <p>
-        Add "Open in Slack" buttons to pull request discussions. Jump directly
-        from GitHub/GitLab comments to your team's Slack conversation about the
-        same code.
+        Limit the extension to specific repositories. Leave empty to enable on
+        all GitHub and GitLab repositories.
       </p>
       <div class="toggle-container">
-        <span>Show Slack buttons</span>
+        <span>Enable on all repositories</span>
         <label class="toggle-switch">
-          <input type="checkbox" id="slack-threads" />
+          <input type="checkbox" id="all-repos" />
           <span class="toggle-slider"></span>
         </label>
+      </div>
+      <div id="repos-list-container" class="repos-container">
+        <textarea
+          id="allowed-repos"
+          placeholder="Enter repository URLs (one per line)&#10;Example:&#10;github.com/owner/repo&#10;gitlab.com/group/project"
+          rows="4"
+        ></textarea>
+        <p class="help-text">
+          Enter full repository paths without https:// prefix
+        </p>
       </div>
     </div>
 
     <!-- Support Links Section -->
     <div class="support-section">
-      <h2>Support & Community</h2>
+      <h2>Resources</h2>
       <div class="support-links">
         <a
-          href="https://github.com/pullpo-io/conventional-comments/issues"
+          href="https://conventionalcomments.org/"
           target="_blank"
           rel="noopener noreferrer"
           class="support-link"
         >
-          Give Feedback
-        </a>
-        <a
-          href="https://github.com/pullpo-io/conventional-comments"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-link"
-        >
-          GitHub Repo
-        </a>
-        <a href="mailto:support@pullpo.io" class="support-link">
-          Contact Support
+          Conventional Comments Standard
         </a>
       </div>
     </div>

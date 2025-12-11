@@ -48,7 +48,7 @@ export const DECORATIONS = [
 export const PLAIN_CC_REGEX =
   /^\s*(?:(praise|nitpick|suggestion|issue|question|thought|chore|todo)\s*(?:\((non-blocking|blocking|if-minor)\))?:)\s*/;
 export const BADGE_CC_REGEX =
-  /^\s*\[\!\[(?:(praise|nitpick|suggestion|issue|question|thought|chore|todo)(?:\((non-blocking|blocking|if-minor)\))?)\]\(https?:\/\/img\.shields\.io\/badge\/.*?\)\]\(https?:\/\/pullpo\.io\/cc\?.*?\)\s*/;
+  /^\s*\!\[(?:(praise|nitpick|suggestion|issue|question|thought|chore|todo)(?:\((non-blocking|blocking|if-minor)\))?)\]\(https?:\/\/img\.shields\.io\/badge\/.*?\)\s*/;
 
 // --- Toolbar selector Constants ---
 
@@ -99,10 +99,7 @@ function createBadgeMarkdown(type, decoration) {
   }
 
   const badge = `![${type}${decoration ? `(${decoration})` : ""}](${badgeUrl})`;
-  const pullpoUrl = `https://pullpo.io/cc?l=${encodeURIComponent(type)}${
-    decoration ? `&d=${encodeURIComponent(decoration)}` : ""
-  }`;
-  return `[${badge}](${pullpoUrl}) `;
+  return `${badge} `;
 }
 
 // --- LocalStorage Helpers ---

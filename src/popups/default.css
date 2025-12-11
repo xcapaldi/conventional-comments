@@ -52,3 +52,44 @@
   background-color: rgba(236, 72, 153, 0.1);
   text-decoration: none;
 }
+
+/* Repository list container */
+.repos-container {
+  margin-top: var(--spacing-md);
+}
+
+.repos-container textarea {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  resize: vertical;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .repos-container textarea {
+    border-color: #334155;
+    background-color: #1e293b;
+  }
+}
+
+.repos-container textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.help-text {
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: var(--spacing-xs);
+}
+
+@media (prefers-color-scheme: dark) {
+  .help-text {
+    color: #9ca3af;
+  }
+}

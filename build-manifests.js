@@ -100,7 +100,7 @@ async function buildFirefox(buildMode) {
         },
         browser_specific_settings: {
             gecko: {
-                id: "conventional-comments-addon@pullpo.io"
+                id: "conventional-comments@conventionalcomments.org"
             }
         }
     };

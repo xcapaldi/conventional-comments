@@ -1,6 +1,5 @@
 // Attach listeners to settings checkboxes
 function attachListeners(root) {
-
   // Prettify option
   const prettifyToggle = root.querySelector("#prettify");
 
@@ -15,17 +14,37 @@ function attachListeners(root) {
     });
   }
 
-  // Slack threads option
-  const slackThreadsToggle = root.querySelector("#slack-threads");
+  // Repository filtering options
+  const allReposToggle = root.querySelector("#all-repos");
+  const allowedReposTextarea = root.querySelector("#allowed-repos");
+  const reposListContainer = root.querySelector("#repos-list-container");
 
-  if (slackThreadsToggle) {
-    chrome.storage.local.get(["slack"], (result) => {
-      slackThreadsToggle.checked = result.slack ?? true; // Default to true
+  if (allReposToggle && allowedReposTextarea && reposListContainer) {
+    // Load saved settings
+    chrome.storage.local.get(["allRepos", "allowedRepos"], (result) => {
+      const allRepos = result.allRepos ?? true; // Default to all repos enabled
+      allReposToggle.checked = allRepos;
+      reposListContainer.style.display = allRepos ? "none" : "block";
+
+      if (result.allowedRepos) {
+        allowedReposTextarea.value = result.allowedRepos.join("\n");
+      }
     });
 
-    slackThreadsToggle.addEventListener("change", () => {
-      const isEnabled = slackThreadsToggle.checked;
-      chrome.storage.local.set({ slack: isEnabled });
+    // Toggle between all repos and specific repos
+    allReposToggle.addEventListener("change", () => {
+      const isAllRepos = allReposToggle.checked;
+      chrome.storage.local.set({ allRepos: isAllRepos });
+      reposListContainer.style.display = isAllRepos ? "none" : "block";
+    });
+
+    // Save allowed repos list
+    allowedReposTextarea.addEventListener("change", () => {
+      const repos = allowedReposTextarea.value
+        .split("\n")
+        .map((repo) => repo.trim())
+        .filter((repo) => repo.length > 0);
+      chrome.storage.local.set({ allowedRepos: repos });
     });
   }
 }
